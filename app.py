@@ -30,7 +30,7 @@ st.caption(f"Daily averages. {len(df)} records, {df['Parts Produced'].sum():,.0f
            f"{df['Rejected Qty'].sum():,.0f} rejected.")
 
 def show(fig, box=st):
-    box.plotly_chart(fig)
+    box.plotly_chart(fig, config={"staticPlot": True})
 
 overview, losses, compare = st.tabs(["Overview", "Losses", "Machines and shifts"])
 
@@ -55,7 +55,7 @@ with losses:
     fig.update_yaxes(autorange="reversed")
     show(fig)
     st.caption(f"These make up {top.sum() / total.sum():.0%} of all lost minutes.")
-    st.dataframe(pd.DataFrame({"Minutes": total, "Cumulative %": (total.cumsum() / total.sum() * 100).round(1)}))
+    st.table(pd.DataFrame({"Minutes": total, "Cumulative %": (total.cumsum() / total.sum() * 100).round(1)}))
 
 with compare:
     by_shift = df.groupby("Shift", as_index=False).agg({"OEE": "mean", "Rejected Qty": "sum"})
