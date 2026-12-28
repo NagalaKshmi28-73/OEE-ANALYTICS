@@ -6,7 +6,7 @@ import streamlit as st
 st.set_page_config(page_title="OEE Analytics Dashboard", layout="wide")
 
 def load():
-return pd.read_excel(Path("C:\Users\naga3\OneDrive\Documents\oee_data.xlsx").parent / "oee_data.xlsx", parse_dates=["28-12-2026"])
+    return pd.read_excel(Path("C:\Users\naga3\OneDrive\Documents\oee_data.xlsx").parent / "oee_data.xlsx", parse_dates=["28-12-2026"])
 
 df = load()
 loss_cols = [c for c in df.columns if c.endswith("(min)") and c != "Cycle Time (min/part)"]
