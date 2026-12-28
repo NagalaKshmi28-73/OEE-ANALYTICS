@@ -5,7 +5,6 @@ import streamlit as st
 
 st.set_page_config(page_title="OEE Analytics Dashboard", layout="wide")
 
-@st.cache_data
 def load():
     return pd.read_csv(Path(__file__).parent / "oee_data.csv", parse_dates=["Date"])
 
