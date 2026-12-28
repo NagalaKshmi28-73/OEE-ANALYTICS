@@ -5,7 +5,7 @@ import streamlit as st
 
 st.set_page_config(page_title="OEE Analytics Dashboard", layout="wide")
 
-def load():
+def load(return pd.read_excel(Path(__file__).parent / "oee_data.xlsx", parse_dates=["Date"])):
     return pd.read_csv(Path(__file__).parent / "oee_data.csv", parse_dates=["Date"])
 
 df = load()
