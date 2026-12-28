@@ -5,9 +5,20 @@ import streamlit as st
 
 st.set_page_config(page_title="OEE Analytics Dashboard", layout="wide")
 
-def load():
-          return pd.read_csv(Path(__file__).parent / "oee_data.csv", parse_dates=["Date"])
 
+def load():
+    df = pd.read_csv(Path(__file__).parent / "oee_data.csv")
+    df = df.dropna(how="all")
+    text = df["Date"].astype(str).str.strip().str.replace("/", "-")
+    iso = pd.to_datetime(text, format="ISO8601", errors="coerce")
+    dmy = pd.to_datetime(text, format="%d-%m-%Y", errors="coerce")
+    df["Date"] = iso.fillna(dmy)
+    bad = df["Date"].isna()
+    if bad.any():
+        rows = ", ".join(str(i + 2) for i in df.index[bad])
+        st.warning(f"Skipped rows with an unreadable date: {rows}")
+    return df[~bad]
+          
 df = load()
 loss_cols = [c for c in df.columns if c.endswith("(min)") and c != "Cycle Time (min/part)"]
 rates = ["Availability Rate", "Performance Rate", "Quality Rate", "OEE"]
